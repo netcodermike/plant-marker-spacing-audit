@@ -1,0 +1,40 @@
+{
+  "clearance_m": 0.5,
+  "markers": [
+    {
+      "id": "Basil",
+      "x_m": 0,
+      "y_m": 0
+    },
+    {
+      "id": "Chives",
+      "x_m": 0.3,
+      "y_m": 0.4
+    },
+    {
+      "id": "Dill",
+      "x_m": 0.5,
+      "y_m": 0
+    },
+    {
+      "id": "Fennel",
+      "x_m": 1.25,
+      "y_m": 0
+    },
+    {
+      "id": "Sage",
+      "x_m": 1.2,
+      "y_m": 0.5
+    },
+    {
+      "id": "Welsh Onion",
+      "x_m": 1.45,
+      "y_m": 0.25
+    },
+    {
+      "id": "Thyme",
+      "x_m": -0.2,
+      "y_m": 0
+    }
+  ]
+}
