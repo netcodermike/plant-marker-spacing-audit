@@ -44,21 +44,33 @@ def analyze(data):
         grid[cx, cy].append((name, x, y))
 
     pairs = []
+    groups = {}
     for squared, first, second in sorted(matches):
         meters = Decimal(squared).sqrt() / 1000
         shortfall = Decimal(clearance) / 1000 - meters
         pairs.append({"first": first, "second": second, "distance_m": float(meters),
                       "shortfall_m": float(shortfall), "squared_distance_mm2": squared})
-    return {"marker_count": len(points), "clearance_m": clearance / 1000, "pairs": pairs}
+        for name, other in ((first, second), (second, first)):
+            if name not in groups:
+                groups[name] = {"id": name, "count": 0, "closest_id": other, "closest_distance_m": float(meters)}
+            groups[name]["count"] += 1
+    by_marker = sorted(groups.values(), key=lambda row: (-row["count"], row["closest_distance_m"], row["id"]))
+    return {"marker_count": len(points), "clearance_m": clearance / 1000, "pairs": pairs, "by_marker": by_marker}
 
 
-def render(report):
+def render(report, show_markers=False):
     pairs = report["pairs"]
     lines = [f'{report["marker_count"]} markers | clearance {report["clearance_m"]:g} m',
              f'{len(pairs)} pairs below clearance', ""]
     for row in pairs[:12]:
-        lines.append(f'{row["first"][:23]} / {row["second"][:23]}'
+        lines.append(f'{row["first"]} / {row["second"]}'
                      f'   {row["distance_m"]:.5g} m   short {row["shortfall_m"]:.5g} m')
     if len(pairs) > 12:
         lines.append(f"... {len(pairs) - 12} more pairs in --json.")
+    if show_markers:
+        lines.extend(("", "Markers by clearance conflict count"))
+        for row in report["by_marker"]:
+            lines.append(f'{row["id"]}: {row["count"]} | nearest {row["closest_id"]} at {row["closest_distance_m"]:.5g} m')
+        if not report["by_marker"]:
+            lines.append("None")
     return "\n".join(lines)

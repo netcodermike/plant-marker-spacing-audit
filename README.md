@@ -13,7 +13,7 @@ python app.py sample.json
 python check.py
 ```
 
-Add `--json` to print the full report as JSON.
+Add `--json` to print the full report as JSON. Add `--by-marker` to rank affected markers in the text report.
 
 ## Input and interpretation
 
@@ -24,3 +24,8 @@ resolution. Negative coordinates are accepted.
 The audit checks straight-line gaps between marker centers. Pairs exactly at the clearance pass.
 It compares squared distances as integers and then reports distance and shortfall in meters.
 The complete report is sorted by increasing distance, then by marker ID.
+
+The marker ranking counts the below-clearance partners for each affected marker and lists its
+closest partner. It sorts the busiest markers first, then by closest distance and ID. This view
+helps identify which markers may resolve several spacing issues if moved. JSON includes this
+ranking in `by_marker`.

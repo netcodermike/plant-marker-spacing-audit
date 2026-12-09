@@ -25,6 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path)
     parser.add_argument("--json", action="store_true", help="write the complete structured result")
+    parser.add_argument("--by-marker", action="store_true", help="rank affected markers in the text report")
     args = parser.parse_args()
     try:
         data = json.loads(args.input.read_text(encoding="utf-8"), parse_float=Decimal,
@@ -34,7 +35,7 @@ def main():
         report = analyze(data)
     except (OSError, ValueError, DecimalException, OverflowError) as error:
         parser.error(str(error))
-    print(json.dumps(report, indent=2, allow_nan=False) if args.json else render(report))
+    print(json.dumps(report, indent=2, allow_nan=False) if args.json else render(report, args.by_marker))
 
 
 if __name__ == "__main__":
